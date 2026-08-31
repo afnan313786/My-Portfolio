@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-mono: var(--font-space), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-emerald: var(--emerald);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.16 0.02 250);
+  --foreground: oklch(0.96 0.01 90);
+  --card: oklch(0.21 0.025 255);
+  --card-foreground: oklch(0.96 0.01 90);
+  --popover: oklch(0.19 0.025 255);
+  --popover-foreground: oklch(0.96 0.01 90);
+  --primary: oklch(0.83 0.14 85);
+  --primary-foreground: oklch(0.2 0.03 260);
+  --secondary: oklch(0.26 0.03 255);
+  --secondary-foreground: oklch(0.96 0.01 90);
+  --muted: oklch(0.26 0.03 255);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.72 0.13 165);
+  --accent-foreground: oklch(0.18 0.03 260);
+  --destructive: oklch(0.62 0.22 25);
+  --border: oklch(0.35 0.03 255 / 40%);
+  --input: oklch(0.3 0.03 255);
+  --ring: oklch(0.83 0.14 85);
+
+  --gold: oklch(0.83 0.14 85);
+  --emerald: oklch(0.74 0.14 165);
+  --sky: oklch(0.72 0.13 230);
+  --rose: oklch(0.72 0.15 15);
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Floating avatar ---------- */
+@keyframes floatY {
+  0%, 100% { transform: translateY(-14px); }
+  50% { transform: translateY(14px); }
+}
+.animate-float {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+/* ---------- Rotating conic light ring ---------- */
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+/* ---------- Pulsing glow ---------- */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.animate-glow {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* ---------- Falling light particles ---------- */
+@keyframes lightFall {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110vh) translateX(30px); opacity: 0; }
+}
+
+/* ---------- Shimmer text ---------- */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--primary) 25%,
+    var(--foreground) 50%,
+    var(--primary) 75%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ---------- Aurora blobs ---------- */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-spin-slow,
+  .animate-glow,
+  .animate-drift,
+  .text-shimmer { animation: none; }
+}
